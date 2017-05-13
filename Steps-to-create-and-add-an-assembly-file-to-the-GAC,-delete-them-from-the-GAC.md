@@ -1,6 +1,8 @@
 ﻿To add a *.dll file (Assembly Files | library Files) do the following
 1- Add new projetc or Item ---> ClassLibrary
+
 2- We have to choose the .Net Class Library. Otherwise, we will not get the properities folder nor the assemblyInfoFile.cs
+
 2- In the Application Project choose to add a new reference 
 3- Brows to the file location 
 4- Rebuild the application
