@@ -4,21 +4,36 @@
 2- We have to choose the .Net Class Library. Otherwise, we will not get the properities folder nor the assemblyInfoFile.cs
 
 3- In the Application Project choose to add a new reference 
+
 4- Brows to the file location 
+
 5- Rebuild the application
+
 6- This operation will copy the classlibrary into that project only and we have to repeat that every time we need to use same class library
+
 7- We copied that into our application because there ius a property enabled us to do that, which copy local (see 2.png iamge)
+
 8- We can set that property to a False value 
+
 9- If we wanted to make our class library global we have to add it to the GAC (Global Assembly Cache)
-1- In this way, there is no need to copy that class library to our projects
+
+10- In this way, there is no need to copy that class library to our projects
+
 11- To install our assembly to the GAC we have 2 options
+
     1-  Drag and Drop
 	2- Use the GAC tool utility (GacUtil.exe)
+
 12- Before that, we have to name our assembly file with a strong name using the prive/public key pair using the sn.exe tool in the VS cmd
+
 13- To locate the *.dll file, we have to navigate to *\Projects\GAC(Global_Assembly_Cache)\MyClassLibrary\bin\Debug\netstandard1.4
+
 14- We will find the file (MyClassLibrary.dll), that we need to deploy to the GAC
+
 15- OPen cmd and navigate to the *.dll file location using cd command
+
 16- use this command (>Gacutil.exe -i *.dll)
+
 17- This is the result without adding the key pair:
 
 C:\Users\Nazar Al-Wattar\Documents\Visual Studio 2017\Projects\GAC(Global_Assembly_Cache)\MyClassLibrary\bin\Debug\netstandard1.4>gacutil.exe -i MyClassLibrary.dll
@@ -31,7 +46,9 @@ Failure adding assembly to the cache: Attempt to install an assembly without a s
 ----------------------------------------------------------------------------------------------
 C:\Users\Nazar Al-Wattar\Documents\Visual Studio 2017\Projects\GAC(Global_Assembly_Cache)\MyClassLibrary\bin\Debug\netstandard1.4>
 
+
 18- We have to use the strong name way that we generated in the previous file 
+
 19- After creating the GAC assembly as it's in picture 3
 -------------------------------------------------------------------
 C:\Windows\System32>cd C:\Users\Nazar Al-Wattar\Documents\visual studio 2017\Projects\GAC(Global_Assembly_Cache)\ClassLibrary\bin\Debug
@@ -42,6 +59,7 @@ Copyright (c) Microsoft Corporation.  All rights reserved.
 
 Assembly successfully added to the cache
 --------------------------------------------------------------------
+
 
 20- It'll located in this path
     C:\Windows\Microsoft.net\assembly\GAC_MSIL
